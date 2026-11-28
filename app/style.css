@@ -1,0 +1,327 @@
+/* NestEgg — household budget site.
+   Palette: deep green (#1d4a33) on warm cream (#faf6ef), amber accent
+   (#c98a2b) for spending, green for income and savings. One type stack,
+   system fonts only, so the site loads nothing from the network. */
+
+:root {
+  --green: #1d4a33;
+  --green-soft: #2e6b4f;
+  --cream: #faf6ef;
+  --card: #ffffff;
+  --ink: #22302a;
+  --muted: #5f6f66;
+  --line: #e3ddd0;
+  --amber: #c98a2b;
+  --red: #a43d2e;
+  --focus: #0b5fff;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a { color: var(--green-soft); }
+a:hover { color: var(--green); }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---- Header ---- */
+
+.site-header {
+  background: var(--green);
+  color: #fff;
+  padding: 16px 24px 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand-mark { font-size: 26px; color: #f2c14e; }
+.brand-name { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+.brand-sub { font-size: 14px; opacity: 0.85; }
+
+.month-badge {
+  margin: 4px 0 0;
+  padding-bottom: 12px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.site-nav a {
+  color: #dcebe2;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 10px 10px 0 0;
+  font-weight: 600;
+}
+
+.site-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+.site-nav a.active { background: var(--cream); color: var(--green); }
+
+/* ---- Page ---- */
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.5px; }
+h2 { font-size: 19px; margin: 0 0 12px; }
+.lede { font-size: 17px; color: var(--muted); max-width: 70ch; margin: 0 0 24px; }
+.muted { color: var(--muted); }
+.empty { color: var(--muted); font-style: italic; }
+.over-text { color: var(--red); font-weight: 600; }
+.big-figure { font-size: 26px; font-weight: 800; margin: 0 0 8px; }
+.big-figure .muted { font-size: 16px; font-weight: 400; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(34, 48, 42, 0.06);
+}
+
+.card-link { margin: 12px 0 0; }
+.card-link a { font-weight: 600; text-decoration: none; }
+.card-link a:hover { text-decoration: underline; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.stat-label { margin: 0; color: var(--muted); font-size: 14px; }
+.stat-value { margin: 4px 0; font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+.stat-note { margin: 0; color: var(--muted); font-size: 13px; }
+
+.grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ---- Bars, donut, chart ---- */
+
+.bar {
+  height: 12px;
+  background: #eee9dd;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bar-fill { display: block; height: 100%; background: var(--green-soft); border-radius: 6px; }
+.bar-fill.over { background: var(--red); }
+
+.budget-row { margin-bottom: 18px; }
+.budget-row-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.budget-row .muted { margin: 6px 0 0; font-size: 14px; }
+
+.donut-wrap { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+
+.donut {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-hole {
+  width: 118px;
+  height: 118px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.donut-hole strong { font-size: 21px; color: var(--ink); }
+
+.legend { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.legend li { margin: 5px 0; }
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+
+.chart {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  min-height: 220px;
+  padding-top: 12px;
+}
+
+.chart-col { flex: 1; text-align: center; }
+.chart-bars {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  justify-content: center;
+  height: 170px;
+}
+.chart-bar { width: 26px; border-radius: 5px 5px 0 0; display: block; }
+.chart-bar.income { background: var(--green-soft); }
+.chart-bar.spending { background: var(--amber); }
+.chart-label { display: block; font-weight: 700; margin-top: 8px; }
+.chart-values { display: block; font-size: 12px; color: var(--muted); }
+.chart-key { margin: 14px 0 0; }
+
+/* ---- Tables, lists, forms ---- */
+
+.table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table th, .table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+.table th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.table tfoot th, .table tfoot td { border-bottom: none; }
+
+.bill-list { list-style: none; margin: 0; padding: 0; }
+.bill-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.bill-list li:last-child { border-bottom: none; }
+.bill-list li.paid { opacity: 0.75; }
+.bill-list .muted { display: block; font-size: 14px; }
+.bill-actions { display: flex; align-items: center; gap: 12px; }
+.paid-tag { color: var(--green-soft); font-weight: 700; font-size: 14px; }
+
+.filter-row, .form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: end;
+}
+
+label { font-weight: 600; font-size: 14px; display: grid; gap: 4px; }
+
+input, select {
+  font: inherit;
+  padding: 9px 11px;
+  border: 1px solid #b9c2bb;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  background: var(--green);
+  color: #fff;
+  border: 1px solid var(--green);
+  border-radius: 9px;
+  padding: 9px 16px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover { background: var(--green-soft); }
+.btn-ghost { background: #fff; color: var(--green); border-color: var(--green); }
+.btn-small { padding: 6px 12px; font-size: 14px; }
+
+.budget-form, .goal-form {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.form-note { font-weight: 600; color: var(--green-soft); margin: 12px 0 0; min-height: 1.4em; }
+
+.takeaways { margin: 0; padding-left: 20px; }
+.takeaways li { margin-bottom: 10px; }
+
+/* ---- Footer ---- */
+
+.site-footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px 32px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.site-footer nav a { color: var(--muted); }
+
+/* ---- Phone layout ---- */
+
+@media (max-width: 720px) {
+  main { padding: 20px 16px 32px; }
+  h1 { font-size: 25px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .grid-two { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .site-nav a { padding: 7px 10px; font-size: 14px; }
+  .stat-value { font-size: 23px; }
+  .donut { width: 160px; height: 160px; }
+  .donut-hole { width: 100px; height: 100px; }
+  .bill-list li { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .table { font-size: 14px; }
+}
