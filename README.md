@@ -1,5 +1,11 @@
 # NestEgg — Household Budget
 
+![make.fun](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)
+![rank](https://make.fun/badge/best-household-budget-site-20261126-1457/gsinggih94/best-household-budget-site-20261126-1457/rank.svg)
+![reward](https://make.fun/badge/best-household-budget-site-20261126-1457/gsinggih94/best-household-budget-site-20261126-1457/reward.svg)
+
+Built for the [Make the best household budget site](https://make.fun/bounty/best-household-budget-site-20261126-1457) bounty on make.fun.
+
 Make the best household budget site: a working household budget planner for
 the Rivera family that runs entirely from static files in a browser, on a
 desktop and on a phone, with no network request.
